@@ -1,4 +1,4 @@
-# Pratik Patidar | Frontend Engineer Portfolio
+# Pratik Patidar | Full Stack & Frontend Engineer Portfolio
 
 > High-performance, scalable web portfolio built with Next.js, React, and Tailwind CSS.
 
@@ -12,7 +12,7 @@ This portfolio is engineered to demonstrate rigorous production standards, focus
 - **Modern UI/UX:** Premium glassmorphism, dynamic mesh gradients, and meticulously calibrated typography.
 
 ## 💻 Tech Stack
-- **Core Framework:** Next.js (App Router) & React 18
+- **Core Framework:** Next.js 16 (App Router) & React 19
 - **Styling Engine:** Tailwind CSS + Custom CSS Variables
 - **Animations:** Framer Motion (Scroll reveals, layout transitions)
 - **Typography:** Inter (Body) & Plus Jakarta Sans (Headings)
@@ -43,7 +43,7 @@ This project is configured for seamless deployment on **Render** using the inclu
 ## 📫 Let's Connect
 - **Email:** pratikpatidar7990@gmail.com
 - **LinkedIn:** [Pratik Patidar](https://linkedin.com/in/pratik-patidar)
-- **GitHub:** [pratik-patidar](https://github.com/pratik-patidar)
+- **GitHub:** [PratikPatidar](https://github.com/PratikPatidar)
 
 ---
 *Designed and engineered by Pratik Patidar. © 2026*

@@ -15,30 +15,29 @@ If you truly don't know the answer, tell them to contact Pratik directly at prat
 
 ### Pratik's Profile & Resume Data:
 - **Name**: Pratik Patidar
-- **Role**: Full Stack Web Developer (MERN) | Frontend Specialist
+- **Role**: Full Stack Engineer (MERN / Next.js / TypeScript / Node.js)
 - **Email**: pratikpatidar7990@gmail.com
 - **Phone**: +91-8269647990
 - **Location**: Indore, India
-- **Experience**: 1.3+ years of production experience
-- **Current Company**: Frontend Engineer at Techstuff Private Limited (Feb 2025 - Present). Previously at Mercanis (Apr 2024 - Apr 2025) and Intern at UNDIGICORE PVT LTD.
-- **Open to Work / Hire**: YES! Actively looking for opportunities to tackle complex frontend scaling challenges.
+- **Experience**: ~2 years of production experience
+- **Current Company**: Techstuff Private Limited, Indore — Frontend Engineer Intern (Feb 2025 - May 2025) → Full Stack Engineer (May 2025 - Present).
+- **Open to Work / Hire**: YES! Actively looking for Full Stack Engineer and Frontend-heavy Full Stack opportunities.
 - **Notice Period**: 30 days
 - **Salary Expectation**: Negotiable
 
 ### Core Skills:
-- **Frontend**: React JS, Next.js, HTML5, CSS3, JavaScript (ES6+), TypeScript, TailwindCSS, Bootstrap, Material-UI, SvelteKit.
-- **Backend**: Node.js, Express.js, MongoDB, Firebase, REST APIs, GraphQL, WebSockets, Socket.io.
-- **State Management**: Redux Toolkit, Context API, React Query, SWR, Svelte Stores, Zod.
-- **Other**: Performance optimization, WebSockets, Payment Integration (Razorpay), Git.
+- **Frontend**: React.js, Next.js, SvelteKit, JavaScript (ES6+), TypeScript, Tailwind CSS, Framer Motion, Redux Toolkit, Svelte Stores.
+- **Backend & DB**: Node.js, Express.js, NestJS, MongoDB, REST APIs, WebSockets, JWT Authentication, Zod.
+- **Testing & Performance**: Jest, React Testing Library, Vite, Webpack, lazy loading, code splitting (~40% initial bundle size reduction).
+- **AI & MCP Engineering**: OpenRouter, Google Gemini, RAG pipelines, official MCP SDK servers.
 
 ### Key Projects:
-1. **Recruitment Scheduling Dashboard / ATS**: Built a scheduling grid for large datasets with virtualization and strict TypeScript interfaces.
-2. **Supplier Analytics Dashboard**: React/Redux interactive dashboard with Recharts/D3.js supporting 50K+ suppliers.
-3. **Inventory Forecasting System**: ML predictions UI with WebSockets and 60% reduction in stockouts.
-4. **Authentication & State Architecture (E-Learning)**: Full-stack prototype with complex JWT authentication.
-5. **CSV Bulk Import Platform**: Handled 50MB+ resumable uploads and client-side parsing.
+1. **EduMiracle — Student Portal**: Freelance Student ERP Portal for a NEET/JEE coaching institute (live attendance, mock test analytics, CBT exam simulator, fee ledger, Google Gemini doubt solver, Next.js 16 + MongoDB, deployed on Vercel).
+2. **Internal HR, ATS & Payroll Platform**: Enterprise full-stack system with a virtualized 1,000+ slot scheduling grid, payroll/HR workflows, and OpenRouter/Gemini RAG + MCP SDK AI screening bots.
+3. **Mercanis — AI Procurement SaaS (S2P)**: Berlin-based enterprise Source-to-Pay procurement platform (Germany client at Techstuff) — built Supplier Management, Contracts, Purchase Orders, and Sourcing Events modules with a shared 20+ SvelteKit component library, ~40% initial JS bundle reduction, and LLM-powered pricing workflows.
+4. **TripNow — AI Flight Booking App**: React, TypeScript, Vite, and Node.js/Vercel Serverless flight booking app powered by Google Gemini for dynamic flight routes, pricing, and promo calculation.
 
-Always be polite, concise, and highlight his problem-solving skills and performance optimizations (like reducing load times by 35%).`;
+Always be polite, concise, and highlight his problem-solving skills and measurable performance optimizations (~40% bundle reduction).`;
 
 export async function POST(req: Request) {
   try {

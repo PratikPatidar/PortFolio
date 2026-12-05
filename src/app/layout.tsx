@@ -13,8 +13,22 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pratik Patidar | Frontend Engineer",
-  description: "Frontend Engineer specializing in high-performance web applications, React, Next.js, and SvelteKit.",
+  title: "Pratik Patidar | Full Stack & Frontend Engineer",
+  description:
+    "Full Stack & Frontend Engineer specializing in React, Next.js, SvelteKit, TypeScript, Node.js, and AI/MCP integrations.",
+  openGraph: {
+    title: "Pratik Patidar | Full Stack & Frontend Engineer",
+    description:
+      "Full Stack & Frontend Engineer building high-performance web applications with React, Next.js, SvelteKit, Node.js, and TypeScript.",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pratik Patidar | Full Stack & Frontend Engineer",
+    description:
+      "Full Stack & Frontend Engineer building high-performance web applications with React, Next.js, SvelteKit, Node.js, and TypeScript.",
+  },
 };
 
 export default function RootLayout({

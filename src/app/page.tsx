@@ -34,7 +34,7 @@ export default function Home() {
             <a href="#about" className="hover:text-white transition-colors">About</a>
             <a href="#experience" className="hover:text-white transition-colors">Experience</a>
             <a href="#projects" className="hover:text-white transition-colors">Projects</a>
-            <button onClick={() => window.dispatchEvent(new Event('open-resume'))} className="hover:text-white transition-colors uppercase tracking-widest text-[10px] font-bold">Resume</button>
+            <a href="/resume.pdf" target="_blank" rel="noreferrer" className="hover:text-white transition-colors uppercase tracking-widest text-[10px] font-bold">Resume</a>
             <a href="#contact" className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 hover:opacity-80 transition-opacity">Contact</a>
           </div>
         </div>

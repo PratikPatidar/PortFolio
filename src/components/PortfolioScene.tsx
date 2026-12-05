@@ -25,30 +25,43 @@ const FadeIn = ({ children, delay = 0, className = "" }: { children: React.React
 const projects = [
   {
     title: "EduMiracle — Student Portal",
+    category: "Full Stack & AI",
     type: "Freelance Client Project",
-    description: "Designed and developed a complete Student ERP Portal for a NEET/JEE coaching institute client. Delivered a personalized dashboard featuring live attendance tracking, comprehensive mock test analytics, a CBT simulation environment, and a fee ledger.\n\nIntegrated Google Gemini AI for doubt resolution and implemented a secure admin panel. Built from scratch to production with Next.js 16, MongoDB, and Recharts, focusing on performance, scalability, and premium UX.",
+    description: "Built a full Student ERP Portal for a NEET/JEE coaching institute with live attendance, mock test analytics, a CBT exam simulator, and a fee ledger.\n\nAdded Google Gemini for doubt solving and a role-based admin panel using Next.js 16, MongoDB, and Recharts, deployed on Vercel.",
     image: "/images/edumiracle.png",
     liveLink: "https://edumiracle.vercel.app/",
     githubLink: "https://github.com/PratikPatidar/edu_tech",
     tags: ["Next.js", "TypeScript", "MongoDB", "Tailwind CSS", "Recharts", "Gemini AI"],
   },
   {
-    title: "Recruitment Scheduling Dashboard",
-    type: "Enterprise Project",
-    description: "Built a scheduling grid that handles large amounts of data. Added virtualization so users can scroll smoothly without lag.\n\nUsed TypeScript extensively to catch bugs early before they reach production.\n\nHandled complex user interactions carefully so that live status updates don't cause the screen to flicker or layout to jump.",
+    title: "Internal HR, ATS & Payroll Platform",
+    category: "Enterprise",
+    type: "Enterprise Full Stack System",
+    description: "Built an internal HR, ATS, and payroll platform featuring a virtualized recruitment scheduling grid that handles 1,000+ candidate slots smoothly without lag or layout shift.\n\nDeveloped the ATS workspace, HR and Attendance Analysis chatbots, and an official MCP SDK server using Next.js, NestJS, MongoDB, OpenRouter, and Google Gemini.",
     image: "/images/ats_dashboard.jpg",
     liveLink: "#",
     githubLink: "#",
-    tags: ["Next.js", "TypeScript"],
+    tags: ["Next.js", "NestJS", "MongoDB", "TypeScript", "Virtualization", "Gemini / RAG", "MCP SDK"],
   },
   {
-    title: "Authentication & State (E-Learning)",
-    type: "Web Application",
-    description: "A full-stack app focused on building a secure JWT authentication flow and protecting private routes.\n\nUsed Redux to keep the login state stable across the app and implemented proper token handling to keep user sessions secure from cross-site attacks.",
-    image: "/images/elearning.png",
-    liveLink: "https://e-learning-app-sand.vercel.app/",
-    githubLink: "https://github.com/PratikPatidar/eLearning/",
-    tags: ["React", "Redux", "JWT", "Node.js"],
+    title: "Mercanis — AI Procurement SaaS (S2P)",
+    category: "Enterprise",
+    type: "Germany Client Project",
+    description: "Worked on the frontend of Mercanis, a Berlin-based AI-driven Source-to-Pay procurement platform for enterprise teams, building modules across Supplier Management, Contracts, Purchase Orders, and Sourcing Events.\n\nMaintained a shared 20+ SvelteKit component library, cut initial JS bundle size by ~40% via code splitting, and integrated LLM-powered pricing workflows.",
+    image: "/images/regal.png",
+    liveLink: "https://www.mercanis.com/",
+    githubLink: "#",
+    tags: ["SvelteKit", "TypeScript", "Tailwind CSS", "LLM Pricing", "Bundle Optimization"],
+  },
+  {
+    title: "TripNow — AI Flight Booking App",
+    category: "Full Stack & AI",
+    type: "Full Stack Web Application",
+    description: "Built a flight booking app powered by Google Gemini API and Vercel Serverless Functions to generate dynamic flight routes, pricing, and schedules.\n\nImplemented interactive passenger selection, promo code validation, real-time fare calculation, and booking history management in React and TypeScript.",
+    image: "/images/tripnow.png",
+    liveLink: "#",
+    githubLink: "https://github.com/PratikPatidar/TripNow",
+    tags: ["React", "TypeScript", "Vite", "Node.js", "Gemini AI"],
   }
 ];
 
@@ -59,28 +72,28 @@ const skillCategories = [
     icon: <FaJs className="text-yellow-400" />
   },
   {
-    title: "Frameworks & Arch.",
-    skills: ["React", "Next.js", "SvelteKit"],
+    title: "Frontend Frameworks",
+    skills: ["React", "Next.js", "SvelteKit", "Redux Toolkit", "Svelte Stores"],
     icon: <FaReact className="text-blue-400" />
   },
   {
-    title: "State & Data",
-    skills: ["Redux Toolkit", "Svelte Stores", "Zod Schema Validation"],
+    title: "Backend & Databases",
+    skills: ["Node.js", "Express.js", "NestJS", "MongoDB", "Zod Validation"],
     icon: <SiRedux className="text-purple-500" />
   },
   {
-    title: "Tooling & Performance",
-    skills: ["Vite", "Webpack", "Code-splitting", "Bundle Optimization"],
+    title: "Testing & Performance",
+    skills: ["Jest", "React Testing Library", "Vite", "Webpack", "Code-splitting", "Bundle Optimization"],
     icon: <SiVite className="text-yellow-400" />
   },
   {
-    title: "Integration",
+    title: "APIs & Integration",
     skills: ["RESTful APIs", "Swagger", "WebSockets", "JWT Authentication"],
     icon: <FaNetworkWired className="text-green-400" />
   },
   {
-    title: "AI & Dev Tools",
-    skills: ["Cursor", "Claude", "Gemini"],
+    title: "AI & MCP Engineering",
+    skills: ["OpenRouter", "Google Gemini", "RAG Pipelines", "MCP SDK", "Cursor / Claude"],
     icon: <span className="text-purple-400 font-bold text-2xl">✦</span>
   },
   {
@@ -93,6 +106,8 @@ const skillCategories = [
 export default function PortfolioScene() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [projectFilter, setProjectFilter] = useState<'All' | 'Enterprise' | 'Full Stack & AI'>('All');
+  const filteredProjects = projectFilter === 'All' ? projects : projects.filter((p) => p.category === projectFilter);
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"]
@@ -147,7 +162,7 @@ export default function PortfolioScene() {
           <section className="min-h-screen flex flex-col justify-center relative pt-20">
             <FadeIn>
               <h2 className="text-blue-500 text-xs md:text-sm font-bold tracking-[0.3em] uppercase mb-6">
-                Frontend Engineer
+                Full Stack & Frontend Engineer
               </h2>
             </FadeIn>
             <FadeIn delay={0.1}>
@@ -158,7 +173,7 @@ export default function PortfolioScene() {
             </FadeIn>
             <FadeIn delay={0.2}>
               <p className="text-sm md:text-base text-white/50 max-w-2xl leading-relaxed mb-10 font-medium">
-                I’m a Frontend Engineer who loves building fast, reliable web apps. I care deeply about clean code, strong JavaScript fundamentals, and creating user experiences that actually feel good to use.
+                I build fast, reliable web apps with React, Next.js, SvelteKit, Node.js, and TypeScript. I care about clean code, strong fundamentals, and shipping features that feel great to use.
               </p>
             </FadeIn>
             
@@ -167,14 +182,14 @@ export default function PortfolioScene() {
                 <a href="#contact" className="group relative inline-flex items-center justify-center gap-3 px-6 py-4 sm:py-3 bg-white text-black font-bold rounded-full hover:scale-105 active:scale-95 transition-all text-xs whitespace-nowrap shrink-0 w-full sm:w-auto">
                   <FaPaperPlane className="text-blue-500 group-hover:rotate-12 transition-transform" /> Let's Talk
                 </a>
-                <button onClick={() => setIsResumeOpen(true)} className="group relative inline-flex items-center justify-center gap-3 px-6 py-4 sm:py-3 glass-card font-bold rounded-full hover:bg-white/10 hover:scale-105 active:scale-95 transition-all text-xs shrink-0 w-full sm:w-auto">
+                <a href="/resume.pdf" target="_blank" rel="noreferrer" className="group relative inline-flex items-center justify-center gap-3 px-6 py-4 sm:py-3 glass-card font-bold rounded-full hover:bg-white/10 hover:scale-105 active:scale-95 transition-all text-xs shrink-0 w-full sm:w-auto">
                   <span className="text-white/70 group-hover:text-white transition-colors">Resume</span>
-                </button>
+                </a>
                 <div className="flex gap-3 sm:gap-4 shrink-0 justify-center w-full sm:w-auto mt-2 sm:mt-0">
                   <a href="https://linkedin.com/in/pratik-patidar" target="_blank" rel="noreferrer" className="p-4 sm:p-5 glass-card rounded-full hover:bg-white/10 hover:scale-110 active:scale-95 transition-all flex items-center justify-center text-white/70 hover:text-white">
                     <FaLinkedin size={20} />
                   </a>
-                  <a href="https://github.com/pratik-patidar" target="_blank" rel="noreferrer" className="p-4 sm:p-5 glass-card rounded-full hover:bg-white/10 hover:scale-110 active:scale-95 transition-all flex items-center justify-center text-white/70 hover:text-white">
+                  <a href="https://github.com/PratikPatidar" target="_blank" rel="noreferrer" className="p-4 sm:p-5 glass-card rounded-full hover:bg-white/10 hover:scale-110 active:scale-95 transition-all flex items-center justify-center text-white/70 hover:text-white">
                     <FaGithub size={20} />
                   </a>
                 </div>
@@ -196,8 +211,8 @@ export default function PortfolioScene() {
               <h2 className="text-xs font-bold tracking-[0.3em] text-blue-500 uppercase mb-12">/ 01. Beyond the Frameworks</h2>
               <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
                 <div className="md:col-span-12 space-y-6 text-sm text-white/70 font-medium leading-relaxed">
-                  <p>I’m a Frontend Engineer who genuinely cares about how things work under the hood. While it's easy to get caught up in the hype of new frameworks, I've spent my time building production applications by focusing heavily on the fundamentals: memory management, closures, and keeping the DOM lean.</p>
-                  <p>My daily toolkit includes Next.js, React, and SvelteKit, but my real job is making sure the user experience doesn't break when an app is flooded with real-time data. I actually enjoy fixing the annoying stuff—whether that’s tracking down a weird layout stutter, cleaning up a messy global state, or figuring out why a page is taking too long to load.</p>
+                  <p>I’m a Full Stack & Frontend Engineer who genuinely cares about how things work under the hood. While it's easy to get caught up in the hype of new frameworks, I've spent my time building production applications by focusing heavily on the fundamentals: memory management, closures, and keeping the DOM lean.</p>
+                  <p>My daily toolkit includes Next.js, React, SvelteKit, and Node.js, but my real job is making sure the user experience doesn't break when an app is flooded with real-time data. I actually enjoy fixing the annoying stuff—whether that’s tracking down a weird layout stutter, cleaning up a messy global state, or figuring out why a page is taking too long to load.</p>
                   <p>To me, great engineering is about making complex things feel simple and predictable. When I'm not writing code, I'm usually reading up on software architecture or experimenting with new ways to make web apps feel native and lightning fast.</p>
                 </div>
               </div>
@@ -254,7 +269,7 @@ export default function PortfolioScene() {
                     <div className="relative z-10">
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
                         <div>
-                          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">Frontend Engineer</h3>
+                          <h3 className="text-lg md:text-xl font-bold mb-2 text-white">Full Stack Engineer</h3>
                           <div className="flex items-center gap-3">
                             <p className="text-sm text-blue-400 font-medium">@ Techstuff Private Limited</p>
                             <span className="px-2 py-0.5 bg-white/10 text-white/50 rounded text-xs font-bold uppercase tracking-wider">Indore</span>
@@ -267,20 +282,28 @@ export default function PortfolioScene() {
                       </div>
                       
                       {/* Timeline Progression Container */}
-                      <div className="relative pl-6 mb-12">
+                      <div className="relative pl-6 mb-12 space-y-6">
                         <div className="absolute left-0 top-3 bottom-3 w-px bg-white/20"></div>
                         
                         <div className="relative group/phase">
                           <div className="absolute -left-[29px] top-2.5 w-3 h-3 rounded-full bg-[#0c0c0e] border-2 border-blue-500 group-hover/phase:bg-blue-500 transition-colors z-10 shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
                           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                            <span className="font-bold text-base text-white group-hover/phase:text-blue-300 transition-colors">Frontend Engineer</span>
-                            <span className="px-3 py-1 bg-blue-500/10 text-blue-300/80 rounded-full text-xs font-bold uppercase tracking-wider w-fit">Feb 2025 - Present</span>
+                            <span className="font-bold text-base text-white group-hover/phase:text-blue-300 transition-colors">Full Stack Engineer (Full-time)</span>
+                            <span className="px-3 py-1 bg-blue-500/10 text-blue-300/80 rounded-full text-xs font-bold uppercase tracking-wider w-fit">May 2025 - Present</span>
+                          </div>
+                        </div>
+
+                        <div className="relative group/phase">
+                          <div className="absolute -left-[29px] top-2.5 w-3 h-3 rounded-full bg-[#0c0c0e] border-2 border-white/40 group-hover/phase:border-blue-400 transition-colors z-10"></div>
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <span className="font-semibold text-sm text-white/80 group-hover/phase:text-blue-300 transition-colors">Frontend Engineer Intern</span>
+                            <span className="px-3 py-1 bg-white/5 text-white/60 rounded-full text-xs font-bold uppercase tracking-wider w-fit">Feb 2025 - May 2025</span>
                           </div>
                         </div>
                       </div>
                       
                       <div className="flex flex-wrap gap-2 mb-10">
-                        {['React.js', 'Next.js', 'SvelteKit', 'TypeScript', 'Tailwind CSS'].map(tech => (
+                        {['React.js', 'Next.js', 'SvelteKit', 'TypeScript', 'Node.js', 'Jest & RTL', 'Tailwind CSS'].map(tech => (
                             <span key={tech} className="px-3 py-1.5 bg-white/5 text-xs font-semibold text-white/60 rounded-xl border border-white/5">{tech}</span>
                         ))}
                       </div>
@@ -292,19 +315,19 @@ export default function PortfolioScene() {
                         </div>
                         <div className="space-y-3 p-6 bg-white/5 border border-white/5 rounded-2xl hover:bg-white/10 hover:border-blue-500/30 transition-all">
                           <h4 className="text-white font-bold flex items-center gap-2"><span className="text-blue-500">✦</span> Performance Engineering</h4>
-                          <p className="text-white/60 text-xs leading-relaxed">Improved application performance using lazy loading, code splitting, and dynamic imports to reduce the initial JavaScript bundle size and improve page load times.</p>
+                          <p className="text-white/60 text-xs leading-relaxed">Used lazy loading, code splitting, and dynamic imports to cut the initial JavaScript bundle size by ~40% and speed up page loads.</p>
                         </div>
                         <div className="space-y-3 p-6 bg-white/5 border border-white/5 rounded-2xl hover:bg-white/10 hover:border-blue-500/30 transition-all">
                           <h4 className="text-white font-bold flex items-center gap-2"><span className="text-blue-500">✦</span> API & Authentication</h4>
                           <p className="text-white/60 text-xs leading-relaxed">Integrated REST APIs and set up JWT authentication to handle user login, session management, and secure data exchange. Worked with backend developers connecting APIs to ensure data was handled correctly.</p>
                         </div>
                         <div className="space-y-3 p-6 bg-white/5 border border-white/5 rounded-2xl hover:bg-white/10 hover:border-blue-500/30 transition-all">
-                          <h4 className="text-white font-bold flex items-center gap-2"><span className="text-blue-500">✦</span> State Management</h4>
-                          <p className="text-white/60 text-xs leading-relaxed">Fixed state management bugs and cleaned up components that were re-rendering more than needed, which made the app feel much more responsive.</p>
+                          <h4 className="text-white font-bold flex items-center gap-2"><span className="text-blue-500">✦</span> State & Automated Testing</h4>
+                          <p className="text-white/60 text-xs leading-relaxed">Fixed state bugs and unnecessary re-renders, and added unit and component tests with Jest and React Testing Library to catch UI regressions before release.</p>
                         </div>
                         <div className="space-y-3 p-6 bg-white/5 border border-white/5 rounded-2xl hover:bg-white/10 hover:border-blue-500/30 transition-all">
-                          <h4 className="text-white font-bold flex items-center gap-2"><span className="text-blue-500">✦</span> AI-Driven Development</h4>
-                          <p className="text-white/60 text-xs leading-relaxed">Leveraged AI tools like Claude Code, Gemini CLI, Cursor, and Windsurf for debugging, refactoring, and rapidly implementing features — always reviewing and testing the output before merging.</p>
+                          <h4 className="text-white font-bold flex items-center gap-2"><span className="text-blue-500">✦</span> AI & MCP Engineering</h4>
+                          <p className="text-white/60 text-xs leading-relaxed">Built AI features using OpenRouter, Google Gemini, RAG, and an MCP SDK server to automate candidate screening and internal HR/ATS workflows.</p>
                         </div>
                         <div className="space-y-3 p-6 bg-white/5 border border-white/5 rounded-2xl hover:bg-white/10 hover:border-blue-500/30 transition-all">
                           <h4 className="text-white font-bold flex items-center gap-2"><span className="text-blue-500">✦</span> Agile & Workflows</h4>
@@ -322,10 +345,27 @@ export default function PortfolioScene() {
           {/* Key Projects Section */}
           <section id="projects" className="scroll-mt-32">
             <FadeIn>
-              <h2 className="text-sm font-bold tracking-[0.3em] text-blue-500 uppercase mb-12">/ 04. Code in Action</h2>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-12">
+                <h2 className="text-sm font-bold tracking-[0.3em] text-blue-500 uppercase">/ 04. Code in Action</h2>
+                <div className="flex flex-wrap gap-2">
+                  {(['All', 'Enterprise', 'Full Stack & AI'] as const).map((tab) => (
+                    <button
+                      key={tab}
+                      onClick={() => setProjectFilter(tab)}
+                      className={`px-4 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-wider transition-all ${
+                        projectFilter === tab
+                          ? 'bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.4)]'
+                          : 'bg-white/5 text-white/50 hover:text-white hover:bg-white/10'
+                      }`}
+                    >
+                      {tab}
+                    </button>
+                  ))}
+                </div>
+              </div>
               <div className="grid grid-cols-1 gap-10 max-w-5xl mx-auto">
-                {projects.map((project, index) => (
-                  <div key={index} className="group glass-card p-6 md:p-8 rounded-[2rem] flex flex-col md:flex-row gap-8 items-center hover:border-white/20 transition-all duration-500">
+                {filteredProjects.map((project) => (
+                  <div key={project.title} className="group glass-card p-6 md:p-8 rounded-[2rem] flex flex-col md:flex-row gap-8 items-center hover:border-white/20 transition-all duration-500">
                     
                     {/* LEFT: Name and Image */}
                     <div className="w-full md:w-[35%] flex flex-col gap-4">
@@ -362,6 +402,11 @@ export default function PortfolioScene() {
                           <a href={project.githubLink} target="_blank" rel="noreferrer" className="flex items-center gap-2 font-bold text-xs uppercase tracking-widest px-6 py-3 bg-white/10 text-white rounded-full hover:bg-white/20 active:scale-95 transition-colors">
                             Source <FaGithub size={12} />
                           </a>
+                        )}
+                        {project.liveLink === "#" && project.githubLink === "#" && (
+                          <span className="inline-flex items-center gap-2 font-bold text-[10px] uppercase tracking-widest px-4 py-2.5 bg-white/5 text-white/50 rounded-full border border-white/10">
+                            Private / Enterprise
+                          </span>
                         )}
                       </div>
                     </div>
@@ -403,9 +448,17 @@ export default function PortfolioScene() {
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-500/20 blur-[120px] rounded-full" />
                 <div className="relative z-10">
                   <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-6 tracking-tighter">Let's Build Something <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Together</span></h2>
-                  <p className="text-sm text-white/50 max-w-2xl mx-auto mb-10">
-                     I am currently open to new opportunities where I can tackle complex frontend scaling challenges and contribute to a fast-paced, engineering-first team.
+                  <p className="text-sm text-white/50 max-w-2xl mx-auto mb-6">
+                     Open to Full Stack & Frontend Engineer roles where I can build fast products and work with a strong engineering team.
                   </p>
+                  <div className="flex flex-wrap justify-center items-center gap-3 md:gap-6 mb-10 text-xs font-semibold text-white/70">
+                    <a href="mailto:pratikpatidar7990@gmail.com" className="px-4 py-2 bg-white/5 border border-white/10 rounded-full hover:border-blue-500/50 hover:text-white transition-colors">
+                      pratikpatidar7990@gmail.com
+                    </a>
+                    <span className="px-4 py-2 bg-white/5 border border-white/10 rounded-full text-white/50">
+                      Indore, India
+                    </span>
+                  </div>
                   <div className="flex flex-col items-center gap-8">
                       <form 
                         className="w-full max-w-2xl mx-auto flex flex-col gap-4 text-left"
@@ -455,9 +508,8 @@ export default function PortfolioScene() {
             <h2 className="text-base md:text-lg font-bold text-white tracking-widest uppercase">Pratik Patidar <span className="text-blue-500 opacity-60 hidden sm:inline">- Resume</span></h2>
             <div className="flex items-center gap-4 md:gap-6">
               <a 
-                href="https://drive.google.com/file/d/1UzL0tLgGQZpCKgsE1JbqulZLsHdKXLzg/view?usp=drivesdk" 
-                target="_blank"
-                rel="noreferrer"
+                href="/resume.pdf"
+                download="Pratik_Patidar_Resume.pdf"
                 className="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold rounded-full transition-colors flex items-center gap-2 tracking-wider"
               >
                 <FaArrowDown size={14} />
